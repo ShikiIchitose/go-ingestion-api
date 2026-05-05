@@ -1,0 +1,22 @@
+# --------------------------------------------------------------------
+# OS / editor
+# --------------------------------------------------------------------
+.DS_Store
+.idea/
+
+# VS Code: ignore all, but allow sharing recommended settings
+.vscode/
+
+# Built Visual Studio Code Extensions
+*.vsix
+
+# --------------------------------------------------------------------
+# Local project-specific files (do not commit)
+# --------------------------------------------------------------------
+data/raw/*
+!data/raw/.gitkeep
+
+# Scratch / temp
+scratch/
+tmp/
+temp/
