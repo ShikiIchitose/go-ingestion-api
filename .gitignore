@@ -16,6 +16,10 @@
 data/raw/*
 !data/raw/.gitkeep
 
+bin/
+*.test
+coverage.out
+
 # Scratch / temp
 scratch/
 tmp/
