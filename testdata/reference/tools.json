@@ -1,0 +1,22 @@
+[
+  {
+    "tool_code": "chatgpt_enterprise",
+    "tool_name": "ChatGPT Enterprise"
+  },
+  {
+    "tool_code": "claude_enterprise",
+    "tool_name": "Claude Enterprise"
+  },
+  {
+    "tool_code": "gemini_for_workspace",
+    "tool_name": "Gemini for Workspace"
+  },
+  {
+    "tool_code": "github_copilot_enterprise",
+    "tool_name": "GitHub Copilot Enterprise"
+  },
+  {
+    "tool_code": "perplexity_enterprise",
+    "tool_name": "Perplexity Enterprise"
+  }
+]

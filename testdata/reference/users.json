@@ -1,0 +1,26 @@
+[
+  {
+    "user_id": "usr_0001",
+    "team_name": "Engineering"
+  },
+  {
+    "user_id": "usr_0002",
+    "team_name": "Engineering"
+  },
+  {
+    "user_id": "usr_0003",
+    "team_name": "Business Operations"
+  },
+  {
+    "user_id": "usr_0004",
+    "team_name": "Security"
+  },
+  {
+    "user_id": "usr_0005",
+    "team_name": "Product Engineering"
+  },
+  {
+    "user_id": "usr_0006",
+    "team_name": "Data Platform"
+  }
+]

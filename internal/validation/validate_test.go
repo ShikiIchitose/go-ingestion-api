@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/ShikiIchitose/go-ingestion-api/internal/model"
+	"github.com/ShikiIchitose/go-ingestion-api/internal/reference"
 )
 
 func TestValidateEventAcceptsValidPromptSubmittedEvent(t *testing.T) {
@@ -155,6 +156,63 @@ func TestValidateEventRejectsInvalidEvents(t *testing.T) {
 	}
 }
 
+func TestValidateEventWithReferencesAcceptsKnownReferences(t *testing.T) {
+	event := validEvent()
+	refs := validReferences()
+
+	if err := ValidateEventWithReferences(event, refs); err != nil {
+		t.Fatalf("expected known references to pass, got error: %v", err)
+	}
+}
+
+func TestValidateEventWithReferencesRejectsUnknownReferences(t *testing.T) {
+	tests := []struct {
+		name        string
+		modify      func(*model.Event)
+		expectedErr string
+	}{
+		{
+			name: "unknown user_id",
+			modify: func(event *model.Event) {
+				event.UserID = "usr_unknown"
+			},
+			expectedErr: "unknown user_id",
+		},
+		{
+			name: "unknown tool_code",
+			modify: func(event *model.Event) {
+				event.ToolCode = "unknown_tool"
+			},
+			expectedErr: "unknown tool_code",
+		},
+		{
+			name: "structural validation still runs first",
+			modify: func(event *model.Event) {
+				event.UserID = ""
+			},
+			expectedErr: "missing user_id",
+		},
+	}
+
+	refs := validReferences()
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			event := validEvent()
+			tt.modify(&event)
+
+			err := ValidateEventWithReferences(event, refs)
+			if err == nil {
+				t.Fatalf("expected error %q, got nil", tt.expectedErr)
+			}
+
+			if err.Error() != tt.expectedErr {
+				t.Fatalf("expected error %q, got %q", tt.expectedErr, err.Error())
+			}
+		})
+	}
+}
+
 func validEvent() model.Event {
 	promptCount := 1
 	inputTokens := 842
@@ -171,4 +229,17 @@ func validEvent() model.Event {
 		InputTokens:  &inputTokens,
 		OutputTokens: &outputTokens,
 	}
+}
+
+func validReferences() *reference.Store {
+	return reference.NewStore(
+		[]reference.User{
+			{UserID: "usr_0001", TeamName: "Engineering"},
+			{UserID: "usr_0002", TeamName: "Engineering"},
+		},
+		[]reference.Tool{
+			{ToolCode: "chatgpt_enterprise", ToolName: "ChatGPT Enterprise"},
+			{ToolCode: "github_copilot_enterprise", ToolName: "GitHub Copilot Enterprise"},
+		},
+	)
 }

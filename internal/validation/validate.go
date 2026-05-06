@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/ShikiIchitose/go-ingestion-api/internal/model"
+	"github.com/ShikiIchitose/go-ingestion-api/internal/reference"
 )
 
 func ValidateEvent(event model.Event) error {
@@ -62,6 +63,22 @@ func ValidateEvent(event model.Event) error {
 
 	if *event.OutputTokens < 0 {
 		return errors.New("negative output_tokens")
+	}
+
+	return nil
+}
+
+func ValidateEventWithReferences(event model.Event, refs *reference.Store) error {
+	if err := ValidateEvent(event); err != nil {
+		return err
+	}
+
+	if !refs.HasUserID(event.UserID) {
+		return errors.New("unknown user_id")
+	}
+
+	if !refs.HasToolCode(event.ToolCode) {
+		return errors.New("unknown tool_code")
 	}
 
 	return nil
