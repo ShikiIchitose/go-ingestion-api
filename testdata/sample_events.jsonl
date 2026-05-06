@@ -1,0 +1,2 @@
+{"event_id":"evt_000001","occurred_at":"2025-12-01T09:15:20Z","user_id":"usr_0001","tool_code":"chatgpt_enterprise","event_type":"prompt_submitted","session_id":"ses_000001","prompt_count":1,"input_tokens":842,"output_tokens":319}
+{"event_id":"evt_000002","occurred_at":"2025-12-01T09:17:42Z","user_id":"usr_0002","tool_code":"github_copilot_enterprise","event_type":"tool_session_started","session_id":"ses_000002","prompt_count":0,"input_tokens":0,"output_tokens":0}
