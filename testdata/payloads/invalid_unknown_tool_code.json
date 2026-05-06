@@ -1,0 +1,11 @@
+{
+  "event_id": "evt_900002",
+  "occurred_at": "2025-12-01T09:15:20Z",
+  "user_id": "usr_0001",
+  "tool_code": "unknown_tool",
+  "event_type": "prompt_submitted",
+  "session_id": "ses_900002",
+  "prompt_count": 1,
+  "input_tokens": 842,
+  "output_tokens": 319
+}

@@ -1,0 +1,10 @@
+{
+  "event_id": "evt_900004",
+  "occurred_at": "2025-12-01T09:15:20Z",
+  "user_id": "usr_0001",
+  "tool_code": "chatgpt_enterprise",
+  "event_type": "prompt_submitted",
+  "session_id": "ses_900004",
+  "input_tokens": 842,
+  "output_tokens": 319
+}
