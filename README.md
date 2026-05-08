@@ -1,5 +1,9 @@
 # go-ingestion-api
 
+[![CI](https://github.com/ShikiIchitose/go-ingestion-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ShikiIchitose/go-ingestion-api/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ShikiIchitose/go-ingestion-api?sort=semver&display_name=tag)](https://github.com/ShikiIchitose/go-ingestion-api/releases/latest)
+[![License](https://img.shields.io/github/license/ShikiIchitose/go-ingestion-api)](LICENSE)
+
 > 日本語版: [README.ja.md](README.ja.md)
 
 Minimal Go HTTP ingestion API for AI tool usage events.

@@ -1,5 +1,9 @@
 # go-ingestion-api
 
+[![CI](https://github.com/ShikiIchitose/go-ingestion-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ShikiIchitose/go-ingestion-api/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ShikiIchitose/go-ingestion-api?sort=semver&display_name=tag)](https://github.com/ShikiIchitose/go-ingestion-api/releases/latest)
+[![License](https://img.shields.io/github/license/ShikiIchitose/go-ingestion-api)](LICENSE)
+
 AI tool usage eventを取り込むための、最小構成のGo製HTTP ingestion APIです。
 
 `go-ingestion-api` は、HTTP requestごとに1件のJSON eventを受け取り、HTTP contractとevent contractを検証し、compactなuser/tool referenceと照合した上で、受理されたeventをappend-only JSONL raw storageへ書き込みます。
